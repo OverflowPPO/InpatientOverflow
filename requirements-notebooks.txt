@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Only the retained historical SHAP notebook imports PyTorch directly.
+jupyter
+torch==2.7.1

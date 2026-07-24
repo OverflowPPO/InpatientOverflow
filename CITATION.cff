@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Inpatient Overflow Simulation and Replication Package"
+type: software
+authors:
+  - family-names: "Sun"
+    given-names: "Jingjing"
+  - family-names: "Dai"
+    given-names: "Jim"
+  - family-names: "Shi"
+    given-names: "Pengyi"
+repository-code: "https://github.com/OverflowPPO/InpatientOverflow"
+url: "https://arxiv.org/abs/2410.13767"
+preferred-citation:
+  type: article
+  title: "Inpatient Overflow Management with Proximal Policy Optimization"
+  authors:
+    - family-names: "Sun"
+      given-names: "Jingjing"
+    - family-names: "Dai"
+      given-names: "Jim"
+    - family-names: "Shi"
+      given-names: "Pengyi"
+  year: 2024
+  url: "https://arxiv.org/abs/2410.13767"

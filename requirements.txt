@@ -1,0 +1,13 @@
+# Tested laptop/runtime environment (Python 3.12).
+dm-tree==0.1.9
+ray[rllib]==2.47.1
+packaging==24.2
+numpy==2.0.0
+pandas==2.2.3
+scipy==1.16.3
+matplotlib==3.10.0
+tensorflow==2.18.0
+
+# Published-result reproduction scripts.
+shap==0.48.0
+scikit-learn==1.7.1

@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+*.so
+
+.DS_Store
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+.matplotlib-cache/
+
+# Generated experiment outputs. Keep these out of GitHub unless a small sample is
+# intentionally added.
+Data/*
+!Data/.gitkeep
+Model/*
+!Model/.gitkeep
+basis/*
+!basis/Psingle/
+!basis/Vsingle/
+basis/Psingle/*
+!basis/Psingle/.gitkeep
+basis/Vsingle/*
+!basis/Vsingle/.gitkeep
+/Vsingle/
+*.ckpt*
+*.npz
+*.npy
+
+# Tabular and serialized datasets (keep local; do not publish raw experiment data).
+*.csv
+*.tsv
+*.parquet
+*.xlsx
+*.pkl
+*.pickle
+*.feather
+
+# Large curated artifacts are distributed as optional release downloads, not
+# committed to the lightweight code repository.
+published_results/
+retrained_replication/
+release_artifacts/
+
+# Local logs and temporary files.
+*.log
+tmp/
+
+# Accidental local installers / scratch.
+bazel-*-installer-*.sh
