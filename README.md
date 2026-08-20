@@ -11,7 +11,8 @@ rather than committed directly to Git. Readers who only want to inspect the
 code, install the environment, or run a smoke test do not need these artifact
 archives. Readers who want to reproduce archived paper figures and tables or
 inspect retrained checkpoints should download the relevant artifact archive
-from the project release page and extract it into the repository root.
+from the project release page and extract it into the repository root:
+https://github.com/OverflowPPO/InpatientOverflow/releases.
 
 ## Related paper
 
@@ -74,6 +75,9 @@ optional artifact archives:
   release page and extract it into the repository root to inspect retained
   retraining trajectories, checkpoints, and published-versus-retrained
   comparisons.
+
+Artifact archives are available from the repository's GitHub Releases page:
+https://github.com/OverflowPPO/InpatientOverflow/releases.
 
 After extraction, the repository root should contain `published_results/`
 and/or `retrained_replication/` directly. The maintained archived-output

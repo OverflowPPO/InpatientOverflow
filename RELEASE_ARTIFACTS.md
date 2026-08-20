@@ -3,6 +3,9 @@
 This replication package is distributed as a lightweight code repository plus
 optional result-artifact downloads.
 
+Artifact archives are available from the repository's GitHub Releases page:
+https://github.com/OverflowPPO/InpatientOverflow/releases.
+
 ## Assets
 
 | Asset | Approximate local size | Contents | Required for |
