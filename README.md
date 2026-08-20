@@ -174,14 +174,15 @@ python run_approximate_replication.py 10pool
 ```
 
 The laptop preset uses four workers with 25,000 days per actor while preserving
-the retained 100,000-day total simulation budget per iteration.
+the retained 100,000-day total simulation budget per iteration. The ten-pool
+preset uses the package's two-tier full-share routing convention.
 
 ### Twenty-pool baseline
 
-This runs the Figure 4 twenty-pool baseline with randomized routing, 100,000
-simulation days per iteration, 15 PPO neural-network epochs, clipping range
-0.5, and 15 evaluated PPO rollout points after the initial empirical-policy
-rollout:
+This runs the Figure 4 twenty-pool baseline with retained legacy-random
+full-share routing, 100,000 simulation days per iteration, 15 PPO
+neural-network epochs, clipping range 0.5, and 15 evaluated PPO rollout points
+after the initial empirical-policy rollout:
 
 ```bash
 python run_approximate_replication.py 20pool
@@ -193,6 +194,11 @@ and sparse Vd storage. The five- and ten-pool presets use five Vd
 precomputation workers by default. The twenty-pool preset uses two Vd
 precomputation workers by default to reduce memory pressure during the largest
 basis-construction step.
+
+In the twenty-pool preset, rollout 0 is still the initial empirical policy.
+When that empirical policy permits overflow, feasible overflow destinations
+follow the retained legacy-random routing convention rather than the ten-pool
+two-tier preferred-first convention.
 
 Each entry point:
 
@@ -313,13 +319,13 @@ selective; see `RESULTS_INDEX.md` for the appendix results with packaged
 inputs, code, and outputs. Each organized result directory documents its
 inputs, calculation, and outputs.
 
-## Compare published and retrained results
+## Compare published and approximated replication results
 
 The independently retrained Table 3 and Figure 4 results are stored under
-`retrained_replication/`. These commands require the optional
-retrained-replication artifact archive. If `retrained_replication/` is not
-present, download it from the project release page and extract it into the
-repository root before running the commands below.
+`retrained_replication/`. These commands require the optional retrained-
+replication artifact archive. If `retrained_replication/` is not present,
+download it from the project release page and extract it into the repository
+root before running the commands below.
 
 Generate the packaged comparisons with:
 
@@ -338,3 +344,10 @@ Full retraining and long simulation require substantially more compute. Their
 configurations, checkpoints, and retained trajectories are provided under
 `retrained_replication/`; the approximate-replication entry points are
 documented in Quick Start above.
+
+For Table 3, `retrained_replication/table3/` contains independently retrained
+PPO trajectories and final retained checkpoint evaluations. The packaged Table
+3 retrained-replication values use 1,000,000 simulation days per setting and
+the same batch-means confidence-interval convention as the published Table 3
+artifact. The ADP row is covered by the published-results artifact rather than
+by a separate retrained ADP benchmark.

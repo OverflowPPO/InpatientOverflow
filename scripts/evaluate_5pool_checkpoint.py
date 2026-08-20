@@ -31,6 +31,12 @@ def main():
     parser.add_argument(
         "--routing", choices=["random", "two_tier"], default="two_tier"
     )
+    parser.add_argument(
+        "--hidden-width",
+        type=int,
+        default=None,
+        help="override the PPO hidden-layer width when evaluating archived checkpoints",
+    )
     parser.add_argument("--simulation-qmax", type=int, default=50)
     parser.add_argument("--retain-training-trajectories", action="store_true")
     parser.add_argument("--record-decomp", action="store_true")
@@ -44,7 +50,11 @@ def main():
     input_cols = ([f"Q{i}" for i in range(1, num_pool + 1)] +
                   [f"Z{i}" for i in range(1, num_pool + 1)] +
                   [f"Y{i}" for i in range(1, num_pool + 1)])
-    width = 2 * int(np.floor(np.sqrt(3 * num_pool * num_pool)))
+    width = (
+        args.hidden_width
+        if args.hidden_width is not None
+        else 2 * int(np.floor(np.sqrt(3 * num_pool * num_pool)))
+    )
     ppo = PPO(input_cols, [width], 1000, 0.0001, 0.3, 30, True,
               simplified=args.simplified, clip_loc="out", mark="evaluation",
               NN_choice="2", gradient_clip=True, onehot=True)

@@ -3,11 +3,38 @@
 import math
 
 import numpy as np
-from scipy import stats
+
+try:
+    from scipy import stats
+except ModuleNotFoundError:  # pragma: no cover - exercised only without scipy.
+    stats = None
 
 
 DEFAULT_BLOCK_DAYS = 1000
 DEFAULT_CONFIDENCE_LEVEL = 0.95
+
+
+T_CRITICAL_95_FALLBACK = {
+    1: 12.706204736,
+    7: 2.364624252,
+    19: 2.093024054,
+    99: 1.984216952,
+    999: 1.962341461,
+}
+
+
+def student_t_critical_value(confidence_level, degrees_of_freedom):
+    alpha = 1.0 - confidence_level
+    if stats is not None:
+        return stats.t.ppf(1.0 - alpha / 2.0, df=degrees_of_freedom)
+    if confidence_level == DEFAULT_CONFIDENCE_LEVEL:
+        try:
+            return T_CRITICAL_95_FALLBACK[degrees_of_freedom]
+        except KeyError:
+            pass
+    raise RuntimeError(
+        "scipy is required for this confidence level or block count"
+    )
 
 
 def summarize_daily_costs(
@@ -37,8 +64,10 @@ def summarize_daily_costs(
     usable_days = block_count * block_days
     block_means = daily_costs[:usable_days].reshape(block_count, block_days).mean(axis=1)
     block_se = block_means.std(ddof=1) / math.sqrt(block_count)
-    alpha = 1.0 - confidence_level
-    critical_value = stats.t.ppf(1.0 - alpha / 2.0, df=block_count - 1)
+    critical_value = student_t_critical_value(
+        confidence_level,
+        block_count - 1,
+    )
     mean = daily_costs.mean()
     half_width = critical_value * block_se
 
@@ -62,4 +91,3 @@ def summarize_daily_costs(
             daily_costs.std(ddof=1) / math.sqrt(len(daily_costs))
         ),
     }
-

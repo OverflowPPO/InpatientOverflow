@@ -9,7 +9,7 @@ optional result-artifact downloads.
 |---|---:|---|---|
 | Code repository | small | Source code, environment files, tests, documentation, smoke-test entry points | Code inspection, environment setup, smoke tests, custom runs |
 | `published_results` archive | 898 MB | Packaged paper-result cost sequences, plotting/statistical scripts, generated tables and figures | `python reproduce_published.py all` |
-| `retrained_replication` archive | 262 MB | Independent retraining trajectories, checkpoints, comparison scripts, generated comparison outputs | `python reproduce.py all` |
+| `retrained_replication` archive | 278 MB | Independent PPO retraining trajectories, checkpoints, comparison scripts, generated comparison outputs | `python reproduce.py all` |
 
 ## Extraction Layout
 

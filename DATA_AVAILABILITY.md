@@ -43,12 +43,18 @@ outputs, statistical summaries, and comparisons with the published results. In
 a code-only checkout, this directory may be absent until the optional
 retrained-replication archive is downloaded from the project release page.
 
-These retraining runs are not synthetic reconstructions of the published cost
+The PPO retraining runs are not synthetic reconstructions of the published cost
 sequences. They are new training runs using the documented experiment
 configurations. Comparisons with the published values are performed after
 training. Where a checkpoint closest to a published value is identified, that
 identification is reported only as a comparison; the complete training
 trajectory and the best observed performance are retained as well.
+
+The Table 3 ADP row is covered by the published-results artifacts. The
+retrained-replication archive contains independent PPO retraining artifacts and
+does not introduce a separate retrained ADP benchmark row. The packaged Table
+3 retrained PPO row is based on final retained checkpoints evaluated for
+1,000,000 simulation days per setting.
 
 ## Interpretation
 

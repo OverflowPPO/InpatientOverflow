@@ -13,7 +13,7 @@ present in a full archival package.
 
 | Result | Published artifacts | Retrained replication | Current status |
 |---|---|---|---|
-| Table 3 | `published_results/main/table3/` | `retrained_replication/table3/` | Published cost sequences reproduce the reported statistics; retained retraining histories, checkpoints, and comparison code are present. |
+| Table 3 | `published_results/main/table3/` | `retrained_replication/table3/` | Published cost sequences reproduce the reported PPO and ADP statistics; retained PPO retraining histories/checkpoints are present for independent replication. |
 | Figure 4 | `published_results/main/figure4/` | `retrained_replication/figure4/` | Published cost sequences reproduce the plotted values; complete retained ten- and twenty-pool retraining trajectories and comparison code are present. |
 | Figures 5–6 | `published_results/main/figure5_6/` | Not currently retrained | Published scatter-point data, matched archived cost sequences, plotting notebook, and configuration table are present. |
 | Table 5 | `published_results/main/table5/` | Not currently retrained | Published cost sequences and supporting analysis artifacts are present. |
@@ -36,10 +36,14 @@ coverage is:
 - **Published artifacts** reproduce a paper table or figure from packaged
   archived outputs. These are provided through the optional `published_results/`
   artifact archive in a code-only release.
-- **Retrained replication** contains a new training run based on documented
-  configurations and compares the complete new trajectory with the paper. These
-  files are provided through the optional `retrained_replication/` artifact
-  archive in a code-only release.
+- **Retrained replication** contains new PPO training runs based on documented
+  configurations and compares the complete new trajectories with the paper.
+  For Table 3, the packaged retrained PPO row uses final retained checkpoints
+  evaluated for 1,000,000 simulation days per setting with the published Table
+  3 batch-means confidence-interval convention.
+  The Table 3 ADP row remains covered by the published-results artifacts, not
+  by a separate retrained ADP benchmark. These files are provided through the
+  optional `retrained_replication/` artifact archive in a code-only release.
 - **Not currently retrained** means that no new training run is claimed for
   that result; the packaged published artifacts may still reproduce the
   reported output.
